@@ -1,0 +1,26 @@
+package validate;
+
+import exception.WrongLoginException;
+import exception.WrongPasswordException;
+
+public class ValidateCredentials {
+
+    public void validateCredentials(String login, String password, String confirmPassword)
+            throws WrongLoginException, WrongPasswordException {
+                if (login == null || login.length() > 20) {
+                    throw new WrongLoginException("Логин не может быть null или длинее 20 символов");
+                }
+                if (!login.matches("[a-zA-Z0-9_]+")) {
+                    throw new WrongLoginException("Логин может содержать только латинские буквы, цифры и знак подчеркивания");
+                }
+                if (password == null || password.length() > 20) {
+                    throw new WrongPasswordException("Пароль не может быть null или длиннее 20 символов");
+                }
+                if (!password.matches("[a-zA-Z0-9_]+")) {
+                    throw new WrongPasswordException("Пароль может содержать только латинские буквы, цифры и знак подчеркивания");
+                }
+                if (!password.equals(confirmPassword)) {
+                    throw new WrongPasswordException("Пароль и подтверждение пароля не совпадают");
+                }
+    }
+}
